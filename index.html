@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body class="bg-body-secondary">
+
+    <h1 class="text-center py-4">Product Inventory</h1>
+
+    <div id="globalMsg" class="alert alert-danger w-50 mx-auto d-none">check your inputs</div>
+
+    <div class="w-50 mx-auto">
+
+
+        <div class="form-floating mb-3">
+            <input onkeyup="validationForAllInputs(  this , 'nameMsg' )" type="text" class="form-control" id="productName"
+                placeholder="name@example.com">
+            <label for="productName">product Name</label>
+            <p id="nameMsg" class="text-danger fw-bold my-4 d-none">name must start with capital letter followed by 4 to
+                10 small letters</p>
+        </div>
+
+
+        <div class="form-floating mb-3">
+            <input list="cat" onkeyup="validationForAllInputs( this , 'categoryMsg')" type="text" class="form-control" id="productCategory"
+                placeholder="name@example.com">
+            <label for="productCategory">product category</label>
+
+            <datalist id="cat">
+                <option value="tv" />
+                <option value="mobile" />
+                <option value="camera" />
+                <option value="laptop" />
+            </datalist>
+
+            <p id="categoryMsg" class="text-danger fw-bold my-4 d-none">category must be mobile , laptop , camera or tv</p>
+        </div>
+
+
+        <div class="form-floating mb-3">
+            <textarea  onkeyup="validationForAllInputs(  this , 'descMsg')"  type="text" class="form-control" id="productDesc" placeholder="name@example.com"></textarea>
+            <label for="productDesc">product Description</label>
+            <p id="descMsg" class="text-danger fw-bold my-4 d-none">desc must be more than 10 letters</p>
+        </div>
+        
+        
+        <div class="form-floating mb-3">
+            <input  onkeyup="validationForAllInputs(  this ,'priceMsg'   )"  type="number" class="form-control" id="productPrice" placeholder="name@example.com">
+            <label for="productPrice">product price</label>
+            
+            <p id="priceMsg" class="text-danger fw-bold my-4 d-none">price must be between 100 and 1000</p>
+            
+        </div>
+        <div class="form-floating mb-3">
+            <input onchange="validateImageInput()" type="file" class="form-control" id="productImage" placeholder="name@example.com">
+            <label for="productImage">product Image</label>
+            <p id="imageMsg" class="text-danger fw-bold my-4 d-none">image extention must be jpg or jpeg</p>
+        </div>
+        
+        <button onclick="addProduct()" class="btn btn-primary d-block" id="addBtn">Add Product</button>
+        <button onclick="updateProduct()" class="btn btn-warning mx-3 d-none" id="updateBtn">update Product</button>
+    </div>
+
+    <div class="d-flex justify-content-center align-items-center w-50 mx-auto">
+        <input onkeyup="searchProducts()" id="searchInput" type="text" placeholder="Search..."
+            class="form-control mx-auto my-5">
+        <button class="btn btn-primary">Search</button>
+    </div>
+
+    <div class="container my-5">
+        <div id="rowData" class="row g-3">
+
+
+        </div>
+    </div>
+
+
+
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+
+</html>
